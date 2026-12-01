@@ -1,0 +1,22 @@
+services:
+  airflow-standalone:
+    build: .
+    container_name: remoteok_airflow
+    environment:
+      - AIRFLOW__CORE__EXECUTOR=SequentialExecutor
+      - AIRFLOW__CORE__LOAD_EXAMPLES=False
+      - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=sqlite:////opt/airflow/airflow.db
+      - AIRFLOW__WEBSERVER__SECRET_KEY=remoteok_etl_secret_key_2026
+      - _AIRFLOW_DB_MIGRATE=true
+      - _AIRFLOW_WWW_USER_CREATE=true
+      - _AIRFLOW_WWW_USER_USERNAME=admin
+      - _AIRFLOW_WWW_USER_PASSWORD=admin
+    ports:
+      - "8085:8080"
+    volumes:
+      - ./airflow_dag.py:/opt/airflow/dags/airflow_dag.py
+      - ./src:/opt/airflow/src
+      - ./data:/opt/airflow/data
+      - ./schema.sql:/opt/airflow/schema.sql
+    shm_size: "1gb"
+    command: standalone

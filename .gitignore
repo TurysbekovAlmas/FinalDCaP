@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+airflow.db
+airflow.cfg
+webserver_config.py
+logs/
+standalone_admin_password.txt
